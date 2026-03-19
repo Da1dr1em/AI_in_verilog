@@ -157,8 +157,9 @@ score[c]      = popcount + bias_flat[c*ACC_WIDTH +: ACC_WIDTH];
 1. `fully_connected_layer` 接收并锁存输入事务
 2. `fully_connected_layer` 完成全部类别分数计算
 3. `fully_connected_layer` 给出一拍有效的 `scores_valid`
-4. `output_classifier` 在收到该组有效分数后的下一拍输出对应 `digit_out`
-5. 同时 `result_valid` 拉高 1 拍
+4. 由于 `scores_valid` 来自上游寄存器输出，`output_classifier` 会在后续一个时钟沿真正采到该有效脉冲
+5. `output_classifier` 再下一拍输出对应 `digit_out`
+6. 同时 `result_valid` 拉高 1 拍
 
 若最终 `digit_out` 与手工预期类别一致，则该事务端到端分类正确。
 
@@ -170,11 +171,12 @@ score[c]      = popcount + bias_flat[c*ACC_WIDTH +: ACC_WIDTH];
 
 已知：
 - `fully_connected_layer` 从输入采样到 `scores_valid` 的事务延迟为 `NUM_CLASSES + 1` 拍
-- `output_classifier` 从 `scores_valid` 到 `result_valid` 的事务延迟为 `1` 拍
+- `scores_valid` 是上游寄存器输出，因此 `output_classifier` 会在后续一个时钟沿真正采到该有效脉冲
+- `output_classifier` 在采到该有效脉冲后的下一拍输出 `result_valid`
 
 因此从输入事务采样拍到最终 `result_valid` 有效拍的总延迟必须为：
 
-- **`NUM_CLASSES + 2` 拍**
+- **`NUM_CLASSES + 3` 拍**
 
 其中“输入事务采样拍”特指 `features_valid = 1` 且事务被 `fully_connected_layer` 真正接收的那个拍，不包括 busy 期间虽然 `features_valid = 1` 但未被接收的拍。
 
@@ -186,7 +188,8 @@ testbench 应对该延迟写出确定性断言，不允许模糊处理。
 - 输入采样拍不得提前出现 `scores_valid`
 - `fully_connected_layer` 计算期间 `scores_valid` 必须保持为 `0`
 - `scores_valid` 必须只拉高 1 拍
-- 在**无 reset 干预**前提下，`scores_valid` 的下一拍 `result_valid` 必须拉高 1 拍
+- 在**无 reset 干预**前提下，FC 输出拍之后的第一拍应为 classifier 的采样过渡拍，此拍 `result_valid` 仍必须为 `0`
+- 在**无 reset 干预**前提下，`result_valid` 必须在 `scores_valid` 拉高后的第二拍拉高 1 拍
 - 在**无 reset 干预**前提下，`result_valid` 不得提前、不允许延后、不允许维持多拍
 - 若没有对应完成事务，则 `result_valid` 必须为 `0`
 
@@ -273,8 +276,8 @@ FC_ACC_WIDTH   == CLS_SCORE_WIDTH
 
 测试必须覆盖：
 1. 基础端到端分类正确性
-2. 端到端固定总延迟 `NUM_CLASSES + 2`
-3. `scores_valid` 与 `result_valid` 的一拍级联关系
+2. 端到端固定总延迟 `NUM_CLASSES + 3`
+3. `scores_valid` 与 `result_valid` 的两拍级联关系（中间包含 classifier 采样过渡拍）
 4. tie-break 端到端继承
 5. busy 期间第二事务被忽略且不产生伪结果
 6. reset 截断旧事务且 reset 后新事务可正常工作
@@ -285,7 +288,7 @@ FC_ACC_WIDTH   == CLS_SCORE_WIDTH
 #### 场景 A：基础端到端分类
 - 构造可手算输入特征、权重和偏置
 - 验证最终 `digit_out` 正确
-- 验证 `result_valid` 在 `NUM_CLASSES + 2` 拍后出现
+- 验证 `result_valid` 在 `NUM_CLASSES + 3` 拍后出现
 - 验证仅出现一次有效脉冲
 
 #### 场景 B：tie-break 端到端继承

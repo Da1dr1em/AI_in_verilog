@@ -4,7 +4,7 @@
 
 **Goal:** 新增一个独立联测 testbench，验证 `fully_connected_layer` 与 `output_classifier` 串联后的端到端分类结果、固定总延迟、busy-ignore、reset 不泄漏和非默认参数场景。
 
-**Architecture:** 保持现有两个 RTL 模块不改动，仅新增 `tb/fully_connected_with_output_classifier_tb.v` 作为双模块串联验证入口。testbench 直接直连 `scores_flat/scores_valid`，沿用现有工程的 `negedge` 驱动、`posedge #1` 检查风格，并把端到端总延迟严格锁定为 `NUM_CLASSES + 2` 拍。
+**Architecture:** 保持现有两个 RTL 模块不改动，仅新增 `tb/fully_connected_with_output_classifier_tb.v` 作为双模块串联验证入口。testbench 直接直连 `scores_flat/scores_valid`，沿用现有工程的 `negedge` 驱动、`posedge #1` 检查风格，并把端到端总延迟严格锁定为 `NUM_CLASSES + 3` 拍。
 
 **Tech Stack:** Verilog HDL、ModelSim/QuestaSim（`vlog` / `vsim`）、现有 `fully_connected_layer.v`、现有 `output_classifier.v`
 
@@ -30,7 +30,8 @@
 - 严格遵循 @superpowers:test-driven-development：先写 failing test，再写最小实现，再扩充覆盖。
 - 本计划默认不改 RTL；若发现 testbench 暴露真实 RTL 缺陷，先停下并复核规格，不要擅自扩 scope。
 - 端到端总延迟起点是“`features_valid=1` 且 FC 真正接收事务”的采样拍，不是 busy 期间被忽略的拍。
-- 所有 `result_valid` 的严格 1 拍映射断言都要带 reset 保护：当 `rst_n = 0` 时跳过该类时序断言，不得因为 reset 打断事务而把该场景判为失败。
+- 由于 `scores_valid` 来自上游寄存器输出，classifier 会在后续一个时钟沿真正采到该脉冲，因此端到端最终 `result_valid` 总延迟是 `NUM_CLASSES + 3`，不是 `NUM_CLASSES + 2`。
+- 所有 `result_valid` 的严格时序断言都要带 reset 保护：当 `rst_n = 0` 时跳过该类时序断言，不得因为 reset 打断事务而把该场景判为失败。
 - 由于当前目录不是 git 仓库，如果执行环境仍无 git，则跳过 commit 步骤，并以仿真输出日志/终端结果作为阶段性完成证据；若后续在 git worktree 中执行，再补提交。
 
 ### Task 1: 建立联测骨架与基础 failing 场景
@@ -50,7 +51,7 @@ module fully_connected_with_output_classifier_tb;
   localparam INPUT_SIZE = 4;
   localparam NUM_CLASSES = 3;
   localparam ACC_WIDTH = 4;
-  localparam TOTAL_LATENCY = NUM_CLASSES + 2;
+  localparam TOTAL_LATENCY = NUM_CLASSES + 3;
 
   reg clk;
   reg rst_n;
@@ -144,13 +145,20 @@ endmodule
 
       @(posedge clk);
       #1;
+      if (scores_valid !== 1'b0 || result_valid !== 1'b0) begin
+        $display("ERROR: classifier sampling bridge cycle must keep scores_valid=0/result_valid=0");
+        $fatal(1);
+      end
+
+      @(posedge clk);
+      #1;
       if (rst_n) begin
         if (scores_valid !== 1'b0) begin
           $display("ERROR: scores_valid extended beyond one cycle");
           $fatal(1);
         end
         if (result_valid !== 1'b1) begin
-          $display("ERROR: result_valid not asserted one cycle after scores_valid");
+          $display("ERROR: result_valid not asserted two cycles after scores_valid");
           $fatal(1);
         end
         if (digit_out !== expected_digit) begin
@@ -266,15 +274,16 @@ git commit -m "test: add fc-classifier integration baseline"
 
 这个预期值是故意错误的。真实最高分应为 `class0=4`、`class1=4`、`class2=0`，tie-break 后应选 `class0`。
 
-- [ ] **Step 2: 把 `scores_valid -> result_valid` 一拍级联断言并入主检查任务**
+- [ ] **Step 2: 把 `scores_valid -> result_valid` 两拍级联断言并入主检查任务**
 
 不要单独新增一个语义重复的 task，而是直接把 `run_and_check_total_latency` 改成下面的固定检查顺序：
 
 1. 输入采样拍：`scores_valid=0`、`result_valid=0`
 2. 后续连续 `NUM_CLASSES` 个 FC 计算拍：`scores_valid=0`、`result_valid=0`
 3. 再下一拍（FC 输出拍）：`scores_valid=1`、`result_valid=0`
-4. 再下一拍（classifier 输出拍）：若 `rst_n=1`，则 `scores_valid=0`、`result_valid=1` 且 `digit_out==expected_digit`
-5. 再下一拍：`result_valid=0`
+4. 再下一拍（classifier 采样过渡拍）：`scores_valid=0`、`result_valid=0`
+5. 再下一拍（classifier 输出拍）：若 `rst_n=1`，则 `scores_valid=0`、`result_valid=1` 且 `digit_out==expected_digit`
+6. 再下一拍：`result_valid=0`
 
 可直接采用下面的任务体：
 
@@ -310,9 +319,16 @@ git commit -m "test: add fc-classifier integration baseline"
 
       @(posedge clk);
       #1;
+      if (scores_valid !== 1'b0 || result_valid !== 1'b0) begin
+        $display("ERROR: classifier sampling bridge cycle must keep scores_valid=0/result_valid=0");
+        $fatal(1);
+      end
+
+      @(posedge clk);
+      #1;
       if (rst_n) begin
         if (scores_valid !== 1'b0 || result_valid !== 1'b1) begin
-          $display("ERROR: classifier result not asserted one cycle after scores_valid");
+          $display("ERROR: classifier result not asserted two cycles after scores_valid");
           $fatal(1);
         end
         if (digit_out !== expected_digit) begin
@@ -378,7 +394,7 @@ vlog "D:/Working/AI_in_verilog/fully_connected_layer.v" "D:/Working/AI_in_verilo
 
 Expected:
 - 当前基础/ tie-break / 偏置驱动场景全部 PASS
-- `scores_valid` 与 `result_valid` 一拍级联断言全部 PASS
+- `scores_valid` 与 `result_valid` 两拍级联断言全部 PASS
 
 - [ ] **Step 7: 记录阶段结果**
 
@@ -592,8 +608,15 @@ Expected:
 
       @(posedge clk);
       #1;
+      if (scores_valid_p !== 1'b0 || result_valid_p !== 1'b0) begin
+        $display("ERROR: classifier_p sampling bridge cycle must keep scores_valid_p=0/result_valid_p=0");
+        $fatal(1);
+      end
+
+      @(posedge clk);
+      #1;
       if (scores_valid_p !== 1'b0 || result_valid_p !== 1'b1) begin
-        $display("ERROR: classifier_p result not asserted one cycle after scores_valid_p");
+        $display("ERROR: classifier_p result not asserted two cycles after scores_valid_p");
         $fatal(1);
       end
       if (digit_out_p !== expected_digit) begin
@@ -673,7 +696,7 @@ git commit -m "test: add fc-classifier integration coverage"
 - [ ] `tb/fully_connected_with_output_classifier_tb.v` 独立存在，未污染单模块 testbench
 - [ ] 基础端到端分类场景通过
 - [ ] tie-break 端到端继承场景通过
-- [ ] `scores_valid -> result_valid` 一拍级联断言通过
+- [ ] `scores_valid -> result_valid` 两拍级联断言通过
 - [ ] busy-ignore 场景只产生一次最终结果
 - [ ] reset 截断旧事务，且 reset 后新事务恢复正常
 - [ ] 非默认参数实例联测通过
