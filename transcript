@@ -1,0 +1,14 @@
+# vsim -c fully_connected_layer_invalid_params_tb -do "run -all; quit -f" 
+# Start time: 14:04:45 on Mar 19,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: D:/Working/AI_in_verilog/tb/fully_connected_layer_invalid_params_tb.v(21): (vopt-2241) Connection width does not match width of port 'features_flat'. The port definition is at: D:/Working/AI_in_verilog/fully_connected_layer.v(8).
+# ** Error: D:/Working/AI_in_verilog/fully_connected_layer.v(51): Range width must be greater than zero.
+# ** Error (suppressible): (vopt-8602) D:/Working/AI_in_verilog/fully_connected_layer.v(59): Replication multiplier (0) should be greater than zero.
+# ** Error (suppressible): (vopt-8607) D:/Working/AI_in_verilog/fully_connected_layer.v(61): Negative replication multiplier (-1).
+# ** Error (suppressible): (vopt-8602) D:/Working/AI_in_verilog/fully_connected_layer.v(68): Replication multiplier (0) should be greater than zero.
+# ** Error (suppressible): (vopt-8602) D:/Working/AI_in_verilog/fully_connected_layer.v(69): Replication multiplier (0) should be greater than zero.
+# ** Error (suppressible): (vopt-8607) D:/Working/AI_in_verilog/fully_connected_layer.v(54): Negative replication multiplier (-2).
+# ** Error: (vopt-2064) Compiler back-end code generation process terminated with code 2.
+# Error loading design
+# End time: 14:04:46 on Mar 19,2026, Elapsed time: 0:00:01
+# Errors: 7, Warnings: 1

@@ -1,0 +1,345 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dD:/Working/AI_in_verilog
+T_opt
+Z1 !s110 1773900284
+VV[EXdDKP<C;;Ie;ClOgM]0
+04 24 4 work fully_connected_layer_tb fast 0
+=1-b025aa845169-69bb91fb-3ba-2250
+Z2 o-quiet -auto_acc_if_foreign -work work
+Z3 tCvgOpt 0
+n@_opt
+Z4 OL;O;10.5;63
+R0
+T_opt2
+!s110 1773887245
+Vo^z7H0gc`PahAjQnE]WV20
+04 35 4 work output_classifier_invalid_params_tb fast 0
+=1-b025aa845169-69bb5f0d-f0-59f4
+R2
+R3
+n@_opt2
+R4
+R0
+vbinary_conv_kernel
+Z5 !s110 1773831239
+!i10b 1
+!s100 Fo0Dz?=9zhf3hL0ONY2ET0
+IhdL7Pk@Vd;>KldWClk57f2
+Z6 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1773823911
+8D:/Working/AI_in_verilog/binary_conv_kernel.v
+FD:/Working/AI_in_verilog/binary_conv_kernel.v
+L0 1
+Z7 OL;L;10.5;63
+r1
+!s85 0
+31
+Z8 !s108 1773831239.000000
+Z9 !s107 D:/Working/AI_in_verilog/tb/binary_conv_layer_tb.v|D:/Working/AI_in_verilog/binary_conv_layer.v|D:/Working/AI_in_verilog/binary_conv_kernel.v|
+Z10 !s90 D:/Working/AI_in_verilog/binary_conv_kernel.v|D:/Working/AI_in_verilog/binary_conv_layer.v|D:/Working/AI_in_verilog/tb/binary_conv_layer_tb.v|
+!i113 0
+Z11 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R3
+vbinary_conv_kernel_tb
+!s110 1773823914
+!i10b 1
+!s100 DJ6D;_lZ4mYmW2ZSeU21V1
+I5fU]bX>@gM@e<Uk@3kl;C3
+R6
+R0
+w1773823580
+8D:/Working/AI_in_verilog/tb/binary_conv_kernel_tb.v
+FD:/Working/AI_in_verilog/tb/binary_conv_kernel_tb.v
+L0 3
+R7
+r1
+!s85 0
+31
+!s108 1773823914.000000
+!s107 D:/Working/AI_in_verilog/tb/binary_conv_kernel_tb.v|D:/Working/AI_in_verilog/binary_conv_kernel.v|
+!s90 D:/Working/AI_in_verilog/binary_conv_kernel.v|D:/Working/AI_in_verilog/tb/binary_conv_kernel_tb.v|
+!i113 0
+R11
+R3
+vbinary_conv_layer
+R5
+!i10b 1
+!s100 DU0G>dBZ@1da?^oHS>o8]1
+IKjcEM^DaaTh`^g^ZFZhG`1
+R6
+R0
+w1773830680
+8D:/Working/AI_in_verilog/binary_conv_layer.v
+FD:/Working/AI_in_verilog/binary_conv_layer.v
+L0 1
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R3
+vbinary_conv_layer_tb
+R5
+!i10b 1
+!s100 :@2cmJS?;Qgb<o<XSeI0f2
+ISk:1<H1]oK[V6LL6jh7I70
+R6
+R0
+w1773831034
+8D:/Working/AI_in_verilog/tb/binary_conv_layer_tb.v
+FD:/Working/AI_in_verilog/tb/binary_conv_layer_tb.v
+L0 3
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R3
+vfully_connected_layer
+R1
+!i10b 1
+!s100 b=]B4Qm=Qb:664@13E8RO3
+IGN[UanL]:J5H1Ok<S4zS]3
+R6
+R0
+w1773900273
+8D:/Working/AI_in_verilog/fully_connected_layer.v
+FD:/Working/AI_in_verilog/fully_connected_layer.v
+L0 1
+R7
+r1
+!s85 0
+31
+Z12 !s108 1773900284.000000
+Z13 !s107 D:/Working/AI_in_verilog/tb/fully_connected_layer_invalid_params_tb.v|D:/Working/AI_in_verilog/fully_connected_layer.v|
+Z14 !s90 D:/Working/AI_in_verilog/fully_connected_layer.v|D:/Working/AI_in_verilog/tb/fully_connected_layer_invalid_params_tb.v|
+!i113 0
+R11
+R3
+vfully_connected_layer_invalid_params_tb
+R1
+!i10b 1
+!s100 9D63[a3Lo<J0N_0AE=D<N0
+IBo]8j875?e_T6OX8fM8ba3
+R6
+R0
+Z15 w1773900017
+Z16 8D:/Working/AI_in_verilog/tb/fully_connected_layer_invalid_params_tb.v
+Z17 FD:/Working/AI_in_verilog/tb/fully_connected_layer_invalid_params_tb.v
+L0 93
+R7
+r1
+!s85 0
+31
+R12
+R13
+R14
+!i113 0
+R11
+R3
+vfully_connected_layer_tb
+!s110 1773900282
+!i10b 1
+!s100 4^k22RDgoMi@mV4QAdKnh0
+I`hQNzfE4oI`GPTccZmO_=2
+R6
+R0
+w1773899986
+8D:/Working/AI_in_verilog/tb/fully_connected_layer_tb.v
+FD:/Working/AI_in_verilog/tb/fully_connected_layer_tb.v
+L0 3
+R7
+r1
+!s85 0
+31
+!s108 1773900282.000000
+!s107 D:/Working/AI_in_verilog/tb/fully_connected_layer_tb.v|D:/Working/AI_in_verilog/fully_connected_layer.v|
+!s90 D:/Working/AI_in_verilog/fully_connected_layer.v|D:/Working/AI_in_verilog/tb/fully_connected_layer_tb.v|
+!i113 0
+R11
+R3
+vinvalid_case_acc_width_small
+R1
+!i10b 1
+!s100 BhJVCWIVHc^XPJVFC=3>d1
+Iz5Z^DD7onf?dE`Nfe`FYL1
+R6
+R0
+R15
+R16
+R17
+L0 63
+R7
+r1
+!s85 0
+31
+R12
+R13
+R14
+!i113 0
+R11
+R3
+vinvalid_case_input_size_zero
+R1
+!i10b 1
+!s100 z<J;Q]bNKn_TOm?>>ffYz0
+IQ]0^8c^;4eK;Gb5K_W9Kz0
+R6
+R0
+R15
+R16
+R17
+L0 3
+R7
+r1
+!s85 0
+31
+R12
+R13
+R14
+!i113 0
+R11
+R3
+vinvalid_case_num_classes_one
+R1
+!i10b 1
+!s100 <TUPcSV_IRGMC4O1ln=Pj3
+IMbiel<m2:k44NVXSOgWRD1
+R6
+R0
+R15
+R16
+R17
+L0 33
+R7
+r1
+!s85 0
+31
+R12
+R13
+R14
+!i113 0
+R11
+R3
+voutput_classifier
+Z18 !s110 1773887243
+!i10b 1
+!s100 >98C^jT4Xf2D7`Qeh9i]82
+IgzMUOaeDIIMo:8iEYh6JU2
+R6
+R0
+w1773887015
+8D:/Working/AI_in_verilog/output_classifier.v
+FD:/Working/AI_in_verilog/output_classifier.v
+L0 1
+R7
+r1
+!s85 0
+31
+Z19 !s108 1773887243.000000
+Z20 !s107 D:/Working/AI_in_verilog/tb/output_classifier_invalid_params_tb.v|D:/Working/AI_in_verilog/output_classifier.v|
+Z21 !s90 D:/Working/AI_in_verilog/output_classifier.v|D:/Working/AI_in_verilog/tb/output_classifier_invalid_params_tb.v|
+!i113 0
+R11
+R3
+voutput_classifier_invalid_params_tb
+R18
+!i10b 1
+!s100 =g@XHd3WiHe_ajNo=1cic2
+IV3Lk0da9?4kG9NNZ9LW4n0
+R6
+R0
+w1773886980
+8D:/Working/AI_in_verilog/tb/output_classifier_invalid_params_tb.v
+FD:/Working/AI_in_verilog/tb/output_classifier_invalid_params_tb.v
+L0 3
+R7
+r1
+!s85 0
+31
+R19
+R20
+R21
+!i113 0
+R11
+R3
+voutput_classifier_tb
+!s110 1773887241
+!i10b 1
+!s100 Gc_IGAZVFR_NST^jM;bS[3
+I4F]LNSN:Rz86]S@T<VVE00
+R6
+R0
+w1773886971
+8D:/Working/AI_in_verilog/tb/output_classifier_tb.v
+FD:/Working/AI_in_verilog/tb/output_classifier_tb.v
+L0 3
+R7
+r1
+!s85 0
+31
+!s108 1773887241.000000
+!s107 D:/Working/AI_in_verilog/tb/output_classifier_tb.v|D:/Working/AI_in_verilog/output_classifier.v|
+!s90 D:/Working/AI_in_verilog/output_classifier.v|D:/Working/AI_in_verilog/tb/output_classifier_tb.v|
+!i113 0
+R11
+R3
+vpooling_layer
+Z22 !s110 1773882062
+!i10b 1
+!s100 8Jl7`n1<<m3g8Ejm5InOT0
+IGOEI@E`Q0ZgzIm4o^>SBa0
+R6
+R0
+w1773881620
+8D:/Working/AI_in_verilog/pooling_layer.v
+FD:/Working/AI_in_verilog/pooling_layer.v
+L0 1
+R7
+r1
+!s85 0
+31
+Z23 !s108 1773882062.000000
+Z24 !s107 D:/Working/AI_in_verilog/tb/pooling_layer_tb.v|D:/Working/AI_in_verilog/pooling_layer.v|
+Z25 !s90 D:/Working/AI_in_verilog/pooling_layer.v|D:/Working/AI_in_verilog/tb/pooling_layer_tb.v|
+!i113 0
+R11
+R3
+vpooling_layer_tb
+R22
+!i10b 1
+!s100 gcdggO;PI_OX48;QcZKi70
+I<CQiWX1LWZLoP3>mcCYlT0
+R6
+R0
+w1773881886
+8D:/Working/AI_in_verilog/tb/pooling_layer_tb.v
+FD:/Working/AI_in_verilog/tb/pooling_layer_tb.v
+L0 3
+R7
+r1
+!s85 0
+31
+R23
+R24
+R25
+!i113 0
+R11
+R3
