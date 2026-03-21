@@ -20,6 +20,60 @@ module binary_conv_with_pooling_layer_tb;
   wire [NUM_CHANNELS-1:0]      pooled_out;
   wire                         pooled_valid;
 
+  integer feature_count;
+  integer next_feature_count;
+
+  function expected_feature_by_index;
+    input integer feature_index;
+    begin
+      case (feature_index)
+        1: expected_feature_by_index = 1'b1;
+        2: expected_feature_by_index = 1'b0;
+        3: expected_feature_by_index = 1'b1;
+        4: expected_feature_by_index = 1'b0;
+        default: expected_feature_by_index = 1'bx;
+      endcase
+    end
+  endfunction
+
+  task drive_window;
+    input [KERNEL_SIZE*KERNEL_SIZE-1:0] window_bits;
+    begin
+      @(negedge clk);
+      window_in    = window_bits;
+      window_valid = 1'b1;
+    end
+  endtask
+
+  task check_non_output_event;
+    input [KERNEL_SIZE*KERNEL_SIZE-1:0] expected_window;
+    begin
+      @(posedge clk);
+      #1;
+      next_feature_count = feature_count + 1;
+      if (feature_valid !== 1'b1) $fatal(1);
+      if (window_in !== expected_window) $fatal(1);
+      if (feature_out[0] !== expected_feature_by_index(next_feature_count)) $fatal(1);
+      if (pooled_valid !== 1'b0) $fatal(1);
+      feature_count = next_feature_count;
+    end
+  endtask
+
+  task check_output_event;
+    input [KERNEL_SIZE*KERNEL_SIZE-1:0] expected_window;
+    begin
+      @(posedge clk);
+      #1;
+      next_feature_count = feature_count + 1;
+      if (feature_valid !== 1'b1) $fatal(1);
+      if (window_in !== expected_window) $fatal(1);
+      if (feature_out[0] !== expected_feature_by_index(next_feature_count)) $fatal(1);
+      if (pooled_valid !== 1'b1) $fatal(1);
+      if (pooled_out[0] !== 1'b1) $fatal(1);
+      feature_count = next_feature_count;
+    end
+  endtask
+
   always #5 clk = ~clk;
 
   binary_conv_layer #(
@@ -47,11 +101,12 @@ module binary_conv_with_pooling_layer_tb;
   );
 
   initial begin
-    clk          = 1'b0;
-    rst_n        = 1'b0;
-    window_in    = 4'b0000;
-    window_valid = 1'b0;
-    weights_flat = 4'b1101;
+    clk           = 1'b0;
+    rst_n         = 1'b0;
+    window_in     = 4'b0000;
+    window_valid  = 1'b0;
+    weights_flat  = 4'b1101;
+    feature_count = 0;
   end
 
   initial begin
@@ -59,8 +114,24 @@ module binary_conv_with_pooling_layer_tb;
     @(negedge clk);
     rst_n = 1'b1;
 
-    repeat (2) @(posedge clk);
-    $display("PASS: binary_conv_layer + pooling_layer integration skeleton");
+    drive_window(4'b1001);
+    check_non_output_event(4'b1001);
+
+    drive_window(4'b1110);
+    check_non_output_event(4'b1110);
+
+    drive_window(4'b1101);
+    check_non_output_event(4'b1101);
+
+    drive_window(4'b0100);
+    check_output_event(4'b0100);
+
+    @(negedge clk);
+    window_in    = 4'b0000;
+    window_valid = 1'b0;
+
+    if (feature_count !== 4) $fatal(1);
+    $display("PASS: binary_conv_layer + pooling_layer integration scenarios");
     $finish;
   end
 endmodule
