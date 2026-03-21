@@ -51,10 +51,18 @@ module binary_conv_with_pooling_layer_tb;
       @(posedge clk);
       #1;
       next_feature_count = feature_count + 1;
-      if (feature_valid !== 1'b1) $fatal(1);
-      if (window_in !== expected_window) $fatal(1);
-      if (feature_out[0] !== expected_feature_by_index(next_feature_count)) $fatal(1);
-      if (pooled_valid !== 1'b0) $fatal(1);
+      if (feature_valid !== 1'b1) begin
+        $fatal(1, "event %0d feature_valid mismatch, expected=1 got=%0b", next_feature_count, feature_valid);
+      end
+      if (window_in !== expected_window) begin
+        $fatal(1, "event %0d window_in mismatch, expected=%b got=%b", next_feature_count, expected_window, window_in);
+      end
+      if (feature_out[0] !== expected_feature_by_index(next_feature_count)) begin
+        $fatal(1, "event %0d feature_out mismatch, expected=%0b got=%0b", next_feature_count, expected_feature_by_index(next_feature_count), feature_out[0]);
+      end
+      if (pooled_valid !== 1'b0) begin
+        $fatal(1, "event %0d pooled_valid mismatch, expected=0 got=%0b", next_feature_count, pooled_valid);
+      end
       feature_count = next_feature_count;
     end
   endtask
@@ -65,11 +73,21 @@ module binary_conv_with_pooling_layer_tb;
       @(posedge clk);
       #1;
       next_feature_count = feature_count + 1;
-      if (feature_valid !== 1'b1) $fatal(1);
-      if (window_in !== expected_window) $fatal(1);
-      if (feature_out[0] !== expected_feature_by_index(next_feature_count)) $fatal(1);
-      if (pooled_valid !== 1'b1) $fatal(1);
-      if (pooled_out[0] !== 1'b1) $fatal(1);
+      if (feature_valid !== 1'b1) begin
+        $fatal(1, "event %0d feature_valid mismatch, expected=1 got=%0b", next_feature_count, feature_valid);
+      end
+      if (window_in !== expected_window) begin
+        $fatal(1, "event %0d window_in mismatch, expected=%b got=%b", next_feature_count, expected_window, window_in);
+      end
+      if (feature_out[0] !== expected_feature_by_index(next_feature_count)) begin
+        $fatal(1, "event %0d feature_out mismatch, expected=%0b got=%0b", next_feature_count, expected_feature_by_index(next_feature_count), feature_out[0]);
+      end
+      if (pooled_valid !== 1'b1) begin
+        $fatal(1, "event %0d pooled_valid mismatch, expected=1 got=%0b", next_feature_count, pooled_valid);
+      end
+      if (pooled_out[0] !== 1'b1) begin
+        $fatal(1, "event %0d pooled_out mismatch, expected=1 got=%0b", next_feature_count, pooled_out[0]);
+      end
       feature_count = next_feature_count;
     end
   endtask
@@ -130,8 +148,10 @@ module binary_conv_with_pooling_layer_tb;
     window_in    = 4'b0000;
     window_valid = 1'b0;
 
-    if (feature_count !== 4) $fatal(1);
-    // Step 6 first full run record: RED (plan command used D:/Working/AI_in_verilog/tb/binary_conv_with_pooling_layer_tb.v which did not exist in main repo at that time; worktree-local command passes).
+    if (feature_count !== 4) begin
+      $fatal(1, "feature_count mismatch, expected=4 got=%0d", feature_count);
+    end
+    // Step 6 first full run record: RED (missing main-repo tb path).
     $display("PASS: binary_conv_layer + pooling_layer integration scenarios");
     $finish;
   end
