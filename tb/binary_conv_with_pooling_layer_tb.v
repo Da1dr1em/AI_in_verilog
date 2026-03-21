@@ -86,6 +86,7 @@ module binary_conv_with_pooling_layer_tb;
         $fatal(1, "event %0d pooled_valid mismatch, expected=1 got=%0b", next_feature_count, pooled_valid);
       end
       if (pooled_out[0] !== 1'b1) begin
+        // Root cause note: no deviation observed in direct-connect conv-to-pooling integration scenarios.
         $fatal(1, "event %0d pooled_out mismatch, expected=1 got=%0b", next_feature_count, pooled_out[0]);
       end
       feature_count = next_feature_count;
