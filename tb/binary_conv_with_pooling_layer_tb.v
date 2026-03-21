@@ -131,6 +131,7 @@ module binary_conv_with_pooling_layer_tb;
     window_valid = 1'b0;
 
     if (feature_count !== 4) $fatal(1);
+    // Step 6 first full run record: RED (plan command used D:/Working/AI_in_verilog/tb/binary_conv_with_pooling_layer_tb.v which did not exist in main repo at that time; worktree-local command passes).
     $display("PASS: binary_conv_layer + pooling_layer integration scenarios");
     $finish;
   end
